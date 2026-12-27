@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-rq-bg: #090B10;
+  --color-rq-surface: #141923;
+  --color-rq-surface-2: #1A212E;
+  --color-rq-lime: #B6FF32;
+  --color-rq-cyan: #00D9FF;
+  --color-rq-text: #FFFFFF;
+  --color-rq-muted: #8993A4;
+  --color-rq-win: #36E58C;
+  --color-rq-loss: #FF4757;
+  --font-display: "Barlow Condensed", "Impact", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #090B10;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #090B10;
+  color: #FFFFFF;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rq-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.rq-glass {
+  background: rgba(20, 25, 35, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.rq-glow-lime {
+  box-shadow: 0 0 36px rgba(182, 255, 50, 0.22);
+}
+
+.rq-glow-cyan {
+  box-shadow: 0 0 36px rgba(0, 217, 255, 0.22);
+}
+
+.rq-text-balance {
+  text-wrap: balance;
+}
+
+@keyframes rq-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes rq-bounce-shadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(0.55);
+    opacity: 0.14;
+  }
+}
+
+@keyframes rq-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-rq-float {
+  animation: rq-float 4.8s ease-in-out infinite;
+}
+
+.animate-rq-scan {
+  animation: rq-scan 4.5s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090B10;
+}
+::-webkit-scrollbar-thumb {
+  background: #232B3B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #364156;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rq-float,
+  .animate-rq-scan {
+    animation: none !important;
+  }
+}

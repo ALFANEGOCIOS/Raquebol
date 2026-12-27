@@ -1,0 +1,6 @@
+{
+  "name": "RAQUEBOL LEAGUE",
+  "description": "Plataforma oficial e interactiva de torneos de RAQUEBOL: cancha arquitectónica animada, eliminatorias a ida y vuelta, cronómetro de expulsión con reducción por gol, estadísticas en tiempo real y administración completa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
